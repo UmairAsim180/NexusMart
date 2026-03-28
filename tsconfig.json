@@ -1,8 +1,11 @@
 {
-  "compilerOptions": {
+  "compilerOptions": {            /* Enable all strict type-checking options */
+    
+    "noImplicitAny": true,              /* Disallow JavaScript files from being compiled */
+    "checkJs": false,
     "target": "ES2017",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
+    "allowJs": false,
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,

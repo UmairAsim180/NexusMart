@@ -1,65 +1,79 @@
-import Image from "next/image";
+'use client'
+import ImgCarousel from "@/components/home/ImgCarousel"
+import Navbar from "@/components/layout/Navbar"
+import NewArrivals from "@/components/home/NewArrivals"
+import { Button } from "@/components/ui/button"
+import { ArrowUp, ShoppingCart } from "lucide-react"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+import Image from "next/image"
+import React from "react"
+import TestimonialCarousel from "@/components/home/ReviewSection"
+import { Input } from "@/components/ui/input"
+import { Field } from "@/components/ui/field"
+import Footer from "@/components/layout/Footer"
+import Follow from "@/components/home/Follow"
+import Features from "@/components/home/Features"
+import Deals from "@/components/home/Deals"
 
-export default function Home() {
+const Home: React.FC = () => {
+  
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Navbar />
+      <section className="hero w-2/3 px-2 mx-auto">
+
+        <div className="grid grid-cols-3 grid-rows-4 gap-5 h-screen">
+          <div className="row-span-4 bg-custom1 rounded-md relative"><img className="absolute bottom-4 left-1/2 -translate-x-1/2" src="/img/heroLImg.png" alt="Person Left" /></div>
+          <div className="bg-custom1 rounded-md relative"><img className="absolute bottom-0 left-1/2 -translate-x-1/2" src="/img/heroMTImg.png" alt="Person 2" /></div>
+          <div className="row-span-2 col-start-2 row-start-2 rounded-md flex flex-col items-center justify-center">
+            <h1 className=" font-bold text-7xl uppercase text-custom2 leading-none">Ultimate </h1>
+            <h1 className=" font-bold text-outline text-[144px] tracking-wider leading-[0.8] uppercase my-2">Sale</h1>
+            <div className="space-y-3 mt-2">
+              <p className="uppercase text-center font-semibold text-xl text-custom2">New Collection</p>
+              <Button className="mx-auto block w-full py-3 h-max">Shop Now</Button>
+            </div>
+          </div>
+          {/* backgroun image  */}
+          <div style={{ backgroundImage: `url(/img/heroMBImg.png)` }} className="col-start-2 row-start-4 rounded-md bg bg-cover bg-no-repeat bg-top"></div>
+          <div className="row-span-4 col-start-3 row-start-1 bg-custom1 rounded-md relative"><img className="absolute bottom-4 left-1/2 -translate-x-1/2" src="/img/heroRImg.png" alt="Person Right" /></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        {/* All logo same size  */}
+        <div className="flex justify-between py-12 ">
+          <img className="w-36" src="/img/logo/chanel.png" alt="chanel" />
+          <img className="w-36" src="/img/logo/ck.png" alt="ck" />
+          <img className="w-36" src="/img/logo/denim.png" alt="denim" />
+          <img className="w-36" src="/img/logo/lv.png" alt="lv" />
+          <img className="w-36" src="/img/logo/prada.png" alt="Prada" />
         </div>
-      </main>
-    </div>
-  );
+        <div className="buttons absolute right-10 bottom-10 flex gap-5">
+          <Button size={"icon-lg"} className="rounded-md"><ShoppingCart /></Button>
+          <Button size={"icon-lg"} className="rounded-full" variant={"outline"}><ArrowUp /></Button>
+        </div>
+      </section>
+
+      <Deals/>
+      <section className="min-h-screen py-12 w-2/3 mx-auto">
+        <h2 className="text-center font-serif text-custom2 text-3xl">New Arrivals</h2>
+        <p className="text-center w-200 text-custom2 mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Scelerisque duis ultrices sollicitudin aliquam sem. Scelerisque duis ultrices sollicitudin </p>
+        <NewArrivals />
+      </section>
+      <Features/>
+      <Follow/>
+      <section className="w-2/3 mx-auto py-12 space-y-8">
+        <h2 className="text-center font-serif text-custom2 text-3xl">This is what our customer says</h2>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem explicabo ipsam repellat, facere nemo velit doloremque sed enim deserunt. Eligendi molestiae est sint aliquam atque? Officiis provident id aspernatur sed?</p>
+        <TestimonialCarousel />
+      </section>
+      
+      <Footer />
+    </>
+  )
 }
+
+export default Home
